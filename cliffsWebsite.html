@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Modern Realty • Find Your Next Home</title>
+  <meta name="description"
+    content="A clean, modern real estate landing page for showcasing listings, certifications, socials, and a company summary." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    integrity="sha512-hlKxgQw0QvOQWg1C9vR6Qw88+0Q2r5k8m5Wm5c6QHq2wqz9XJrHnHCqQn1o3d8SxiQvQ3gG0oQ0J2m2mS7z5DA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://kit.fontawesome.com/b4462f408a.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --card: #111318;
+      --muted: #9aa3af;
+      --text: #e5e7eb;
+      --accent: #22d3ee;
+      --accent-2: #60a5fa;
+      --ring: rgba(34, 211, 238, .45);
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+      --shadow-soft: 0 6px 20px rgba(0, 0, 0, .25);
+      --maxw: 1180px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      position: relative;
+    }
+
+    /* Background gradients as a fixed pseudo-element so they never overflow */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(900px 600px at 100% 0%, rgba(34, 211, 238, .07), transparent 60%),
+        radial-gradient(700px 500px at 0% 30%, rgba(96, 165, 250, .07), transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Ensure all direct children of body stack above the bg pseudo */
+    header, main, footer, .overlay {
+      position: relative;
+      z-index: 1;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--maxw);
+      margin-inline: auto;
+      padding: 0 20px;
+    }
+
+    /* ── Header ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: saturate(140%) blur(10px);
+      background: rgba(11, 12, 16, .75);
+      border-bottom: 1px solid rgba(255, 255, 255, .06);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      height: 36px;
+      width: 36px;
+      border-radius: 10px;
+      background-image: url('img/logo.jpeg');
+      background-size: cover;
+      background-position: center;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-soft);
+      flex-shrink: 0;
+    }
+
+    .brand-logo i {
+      color: #00121a;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      margin: 0;
+      letter-spacing: .3px;
+      white-space: nowrap;
+    }
+
+    .nav a.btn {
+      padding: 10px 16px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    .nav .links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .nav .links a {
+      opacity: .9;
+      white-space: nowrap;
+    }
+
+    .nav .burger {
+      display: none;
+      background: none;
+      border: 1px solid rgba(255,255,255,.14);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Mobile nav drawer */
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 0 16px;
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      padding: 10px 4px;
+      opacity: .9;
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+
+    .mobile-menu a:last-child {
+      border-bottom: none;
+    }
+
+    @media (max-width: 760px) {
+      .nav .links {
+        display: none;
+      }
+      .nav .burger {
+        display: block;
+      }
+    }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 56px 0 40px;
+    }
+
+    /* Desktop: 3-column */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Tablet: text + 1 image card */
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero-col-text {
+        grid-column: 1 / -1;
+      }
+      .hero-card-secondary {
+        display: none;
+      }
+    }
+
+    /* Mobile: single column, no cards */
+    @media (max-width: 600px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-card-primary {
+        display: none;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: .3px;
+      text-transform: uppercase;
+      font-size: 12px;
+      background: rgba(255, 255, 255, .06);
+      padding: 6px 10px;
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 999px;
+    }
+
+    .hero h2 {
+      font-size: clamp(26px, 4vw, 44px);
+      line-height: 1.15;
+      margin: 16px 0;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      margin: 0 0 20px;
+    }
+
+    .hero .cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #00121a;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 8px 24px rgba(34, 211, 238, .25);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, .14);
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .stat {
+      background: rgba(0, 0, 0, .35);
+      border: 1px solid rgba(255, 255, 255, .06);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .stat .big {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .03));
+      border: 1px solid rgba(255, 255, 255, .10);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-card img {
+      width: 100%;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .hero-card .hero-thumb-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .hero-card .hero-thumb-row img {
+      flex: 1;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    /* ── Sections ── */
+    section {
+      padding: 48px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h3 {
+      margin: 0;
+      font-size: clamp(20px, 3vw, 28px);
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* ── Listing Cards ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card .media {
+      position: relative;
+      aspect-ratio: 16/10;
+      overflow: hidden;
+    }
+
+    .card .media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+
+    .card:hover .media img {
+      transform: scale(1.05);
+    }
+
+    .chip {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(0, 0, 0, .55);
+      border: 1px solid rgba(255, 255, 255, .14);
+      color: #fff;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #00121a;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+
+    .card .body {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card h4 {
+      margin: 0 0 6px;
+      font-size: 17px;
+    }
+
+    .meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 13px;
+      align-items: center;
+    }
+
+    .amenities {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .card .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .ghost {
+      flex: 1;
+      text-align: center;
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 12px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .solid {
+      flex: 1;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #00121a;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* ── Certifications ── */
+    .certs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 800px) {
+      .certs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .certs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cert {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .cert img {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      object-fit: cover;
+    }
+
+    .cert .c-title {
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    /* ── About ── */
+    .about {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .about {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .about .blurb {
+      background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .02));
+      border: 1px solid rgba(255, 255, 255, .06);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .about ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    /* ── Contact ── */
+    .contact {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 860px) {
+      .contact {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contact .card {
+      height: 100%;
+    }
+
+    .contact form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field textarea {
+      padding: 12px;
+      border-radius: 12px;
+      background: #0f1116;
+      border: 1px solid rgba(255, 255, 255, .12);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      width: 100%;
+    }
+
+    .field textarea {
+      resize: vertical;
+    }
+
+    /* ── Socials ── */
+    .socials {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .socials a {
+      display: inline-grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, .14);
+      background: rgba(255, 255, 255, .04);
+      transition: background .2s, border-color .2s;
+    }
+
+    .socials a:hover {
+      background: rgba(34, 211, 238, .12);
+      border-color: rgba(34, 211, 238, .35);
+    }
+
+    .contact-info .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .contact-info .row i {
+      width: 16px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ── Footer ── */
+    footer {
+      padding: 28px 0 40px;
+      color: var(--muted);
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* ── Modal ── */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+      overflow-y: auto;
+    }
+
+    .overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      width: min(920px, 96vw);
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+      margin: auto;
+    }
+
+    .modal .top {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+    }
+
+    @media (max-width: 700px) {
+      .modal .top {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .modal .media {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+    }
+
+    .modal .media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal .body {
+      padding: 20px;
+    }
+
+    .modal .close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(0,0,0,.5);
+      border: 1px solid rgba(255,255,255,.14);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    /* ── Utility ── */
+    .muted {
+      color: var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <div class="brand">
+          <div class="brand-logo"><i class="fa-solid fa-house"></i></div>
+          <h1>Cliffies Properties</h1>
+        </div>
+        <nav class="links">
+          <a href="#listings">Properties</a>
+          <a href="#certifications">Certificates</a>
+          <a href="#about">Company</a>
+          <a href="#contact" class="btn">Contact</a>
+        </nav>
+        <button class="burger" aria-label="Open Menu" onclick="toggleMenu()">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+      <nav class="mobile-menu" id="mobileMenu">
+        <a href="#listings" onclick="toggleMenu()">Properties</a>
+        <a href="#certifications" onclick="toggleMenu()">Certificates</a>
+        <a href="#about" onclick="toggleMenu()">Company</a>
+        <a href="#contact" onclick="toggleMenu()">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+
+          <!-- Text column -->
+          <div class="hero-col-text">
+            <span class="eyebrow"><i class="fa-solid fa-bolt"></i> Award‑winning real estate</span>
+            <h2>Find a place you'll love. We make buying and renting effortless.</h2>
+            <p>Showcasing curated homes, apartments, and commercial spaces with transparent pricing, verified
+              certificates, and an agent who actually calls you back.</p>
+            <div class="cta">
+              <a class="btn-primary" href="#listings">
+                <i class="fa-solid fa-magnifying-glass-location"></i> Browse Listings
+              </a>
+              <a class="btn-secondary" href="#about">
+                <i class="fa-regular fa-circle-play"></i> Why Us
+              </a>
+            </div>
+
+            <div class="stat-row">
+              <div class="stat">
+                <div class="big">80+</div>
+                <div>Closed deals</div>
+              </div>
+              <div class="stat">
+                <div class="big">98%</div>
+                <div>Satisfaction</div>
+              </div>
+              <div class="stat">
+                <div class="big">10yrs</div>
+                <div>In business</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary image card -->
+          <div class="hero-card hero-card-primary">
+            <img src="img/grey_house (2).jpeg" alt="Modern home exterior" />
+            <div class="hero-thumb-row">
+              <img src="img/bathroom.jpeg" alt="Bathroom" />
+            </div>
+          </div>
+
+          <!-- Secondary image card -->
+          <div class="hero-card hero-card-secondary">
+            <div class="hero-thumb-row" style="margin-top:0">
+              <img src="img/Inside.jpeg" alt="Interior" style="aspect-ratio:3/4; height:100%" />
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- LISTINGS -->
+    <section id="listings">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h3>Featured Properties</h3>
+          </div>
+        </div>
+        <div id="cards" class="grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h3>Agent Certifications</h3>
+            <p>Verified credentials so you can buy and sell with confidence.</p>
+          </div>
+        </div>
+        <div class="certs">
+          <div class="cert">
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=200&auto=format&fit=crop"
+              alt="Certificate" />
+            <div>
+              <div class="c-title">Top Supporting Agent of the year 2023</div>
+            </div>
+          </div>
+          <div class="cert">
+            <img src="https://images.unsplash.com/photo-1549924231-f129b911e442?q=80&w=200&auto=format&fit=crop"
+              alt="Certificate" />
+            <div>
+              <div class="c-title">Listing Agent of the Year 2023</div>
+            </div>
+          </div>
+          <div class="cert">
+            <img src="https://images.unsplash.com/photo-1551836022-4c4c79ecde51?q=80&w=200&auto=format&fit=crop"
+              alt="Certificate" />
+            <div>
+              <div class="c-title">Marketing Agent of the Year 2023</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container about">
+        <div class="blurb">
+          <div class="section-head" style="margin-bottom:12px">
+            <div>
+              <h3>Company Summary</h3>
+              <p>Who we are and how we work.</p>
+            </div>
+          </div>
+          <p>Cliffies Properties and Developments was established by Cliford, a well-known name in Real Estate, as
+            Cliford Magubane, a member of the Property Practitioners Regulatory Authority (PPRA), who also holds a full
+            status in the PPRA with almost 10 years of experience and is studying towards a Principal qualification and
+            an Accounting Science Degree.</p>
+          <p>Cliffies Properties and Developments was founded and owned by Cliford Sibongiseni Magubane, who was born
+            and raised in the Kwa Swayimane area of Pietermaritzburg, KZN. He has a wide breadth of experience in
+            planning and management skills in essential departments, including Human Resource management, Sales
+            management, Marketing, and the financial department.</p>
+        </div>
+        <div class="hero-card">
+          <img src="img/logo.jpeg" alt="Company logo" style="border-radius:10px; width:100%" />
+          <div class="stat-row" style="margin-top:12px">
+            <div class="stat">
+              <div class="big">#1</div>
+              <div style="font-size:12px">Neighbourhood share</div>
+            </div>
+            <div class="stat">
+              <div class="big">24h</div>
+              <div style="font-size:12px">Avg. response</div>
+            </div>
+            <div class="stat">
+              <div class="big">4.9★</div>
+              <div style="font-size:12px">Client reviews</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / SOCIALS -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h3>Follow &amp; Connect</h3>
+            <p>Stay in the loop — we'd love to hear from you.</p>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:20px; max-width:480px">
+          <div class="socials">
+            <a aria-label="Instagram" href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a aria-label="Facebook" href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a aria-label="LinkedIn" href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a aria-label="Twitter" href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            <a aria-label="YouTube" href="#"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+          <p class="muted" style="margin:0">Prefer WhatsApp?
+            <a href="https://wa.me/27828414593" style="color:var(--accent); text-decoration:underline">Chat now</a>
+          </p>
+          <div class="contact-info">
+            <div class="row"><i class="fa-solid fa-location-dot"></i> 2289 Thuto street, Sebokeng unit 13</div>
+            <div class="row"><i class="fa-solid fa-phone"></i> 0828414593</div>
+            <div class="row"><i class="fa-solid fa-envelope"></i> clifordsm@gmail.com</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>© <span id="year"></span> Cliffies Properties. All rights reserved.</div>
+        <div class="socials">
+          <a aria-label="Instagram" href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a aria-label="Facebook" href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a aria-label="LinkedIn" href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LISTING MODAL -->
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="close" id="closeModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="top">
+        <div class="media"><img id="mImg" alt="Listing image" /></div>
+        <div class="body">
+          <h3 id="modalTitle" style="margin-top:0; font-size:20px"></h3>
+          <div id="mMeta" class="meta" style="margin-bottom:6px"></div>
+          <div id="mAmenities" class="amenities"></div>
+          <p id="mDesc" style="margin-top:12px; font-size:14px; color:#cbd5e1"></p>
+          <div style="display:flex; gap:10px; margin-top:16px">
+            <a class="solid" id="bookTour" href="#">Book a tour</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---- Mobile menu ----
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+
+    // ---- Demo data ----
+    const listings = [
+      {
+        id: 6, title: "Constantia Family Home", type: "House", beds: 5, baths: 4, price: 1350000, area: "Constantia", size: 510,
+        img: "img/outside.jpeg",
+        amenities: ["Garden", "Pool", "Cottage", "Garage"],
+        desc: "Classic gabled home on a tree‑lined acre with separate cottage, borehole irrigation, and mountain backdrop."
+      }
+    ];
+
+    const cardsEl = document.getElementById('cards');
+    const overlay = document.getElementById('overlay');
+
+    function render(list) {
+      cardsEl.innerHTML = '';
+      list.forEach(p => {
+        const el = document.createElement('article');
+        el.className = 'card';
+        el.innerHTML = `
+          <div class="media">
+            <img src="${p.img}" alt="${p.title}" loading="lazy"/>
+            <span class="chip">${p.type}</span>
+            <span class="badge">R${p.price.toLocaleString()}</span>
+          </div>
+          <div class="body">
+            <h4>${p.title}</h4>
+            <div class="meta">
+              <span><i class="fa-solid fa-location-dot"></i> ${p.area}</span>
+              <span>•</span>
+              <span>${p.size} m²</span>
+              <span>•</span>
+              <span>${p.beds} bd · ${p.baths} ba</span>
+            </div>
+            <div class="amenities">${p.amenities.map(a => `<span><i class="fa-regular fa-circle-check"></i> ${a}</span>`).join('')}</div>
+            <div class="actions">
+              <a class="ghost" href="#" data-id="${p.id}" data-action="details">Details</a>
+              <a class="solid" href="#" data-id="${p.id}" data-action="contact">Contact agent</a>
+            </div>
+          </div>`;
+        cardsEl.appendChild(el);
+      });
+    }
+
+    cardsEl.addEventListener('click', (e) => {
+      const a = e.target.closest('a');
+      if (!a) return;
+      e.preventDefault();
+      const id = +a.dataset.id;
+      const action = a.dataset.action;
+      const p = listings.find(x => x.id === id);
+      if (!p) return;
+      if (action === 'details') {
+        document.getElementById('mImg').src = p.img;
+        document.getElementById('modalTitle').textContent = p.title + ' — R' + p.price.toLocaleString();
+        document.getElementById('mMeta').innerHTML = `<span><i class='fa-solid fa-location-dot'></i> ${p.area}</span> <span>•</span> <span>${p.size} m²</span> <span>•</span> <span>${p.beds} bd · ${p.baths} ba</span>`;
+        document.getElementById('mAmenities').innerHTML = p.amenities.map(a => `<span><i class='fa-regular fa-circle-check'></i> ${a}</span>`).join('');
+        document.getElementById('mDesc').textContent = p.desc;
+        document.getElementById('bookTour').href = '#contact';
+        overlay.classList.add('active');
+      }
+      if (action === 'contact') {
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) overlay.classList.remove('active');
+    });
+
+    document.getElementById('closeModal').addEventListener('click', () => {
+      overlay.classList.remove('active');
+    });
+
+    render(listings);
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+
+</html>
